@@ -1,0 +1,23 @@
+Cloud Task Scheduling using Hybrid PSO-GWO
+=======================================================
+Run mode: Single Run
+
+Executive Interpretation:
+- Best overall algorithm (weighted multi-objective rank): Hybrid PSO-GWO (score=1.0000).
+- Ranking uses prioritized criteria: makespan ↓, throughput ↑, imbalance ↓, load-balance-index ↑, fitness ↓.
+- Tie policy: if makespan ties, lower imbalance and higher load balance index are preferred.
+- Runner-up: PSO (score=0.9896).
+
+Ranking Snapshot:
+ rank      algorithm  overall_score  makespan  throughput  imbalance  load_balance_index   fitness
+    1 Hybrid PSO-GWO       1.000000 49.885305    2.004598   0.002640            0.997367 33.934518
+    2            PSO       0.989628 49.885305    2.004598   0.072714            0.932215 33.945517
+    3            GWO       0.966682 49.885305    2.004598   0.256616            0.795788 33.982079
+    4           FCFS       0.000000 49.899645    2.004022   9.268997            0.097380 35.785558
+
+Tabulated Results:
+     algorithm  makespan  throughput  avg_waiting_time  resource_utilization  load_balance_index  response_time  imbalance   fitness  algorithm_execution_time
+          FCFS 49.899645    2.004022          0.000000             26.588798            0.097380       0.530709   9.268997 35.785558                  0.001391
+           PSO 49.885305    2.004598          0.074723             27.945284            0.932215       0.557624   0.072714 33.945517                  0.106399
+           GWO 49.885305    2.004598          0.072909             27.914921            0.795788       0.557018   0.256616 33.982079                  0.085787
+Hybrid PSO-GWO 49.885305    2.004598          0.099855             27.945204            0.997367       0.557622   0.002640 33.934518                  0.987759
