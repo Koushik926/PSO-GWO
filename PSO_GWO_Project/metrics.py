@@ -76,9 +76,9 @@ def summarize_runs(run_df: pd.DataFrame) -> pd.DataFrame:
 
 def ttest_hybrid_vs_others(run_df: pd.DataFrame, metric: str = "makespan") -> pd.DataFrame:
     """
-    Perform independent t-tests comparing Hybrid PSO-GWO against others.
+    Perform independent t-tests comparing Hybrid PSO-ACO against others.
     """
-    hybrid_name = "Hybrid PSO-GWO"
+    hybrid_name = "Hybrid PSO-ACO"
     hybrid_vals = run_df.loc[run_df["algorithm"] == hybrid_name, metric].values
 
     results = []

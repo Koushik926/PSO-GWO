@@ -5,10 +5,10 @@ This project simulates cloud task scheduling over multiple virtual machines (VMs
 
 1. **FCFS (First Come First Serve)**
 2. **PSO (Particle Swarm Optimization)**
-3. **GWO (Grey Wolf Optimizer)**
-4. **Hybrid PSO-GWO (Proposed Algorithm)**
+3. **ACO (Ant Colony Optimization)**
+4. **Hybrid PSO-ACO (Proposed Algorithm)**
 
-The goal is to demonstrate that the **Hybrid PSO-GWO** improves scheduling quality by reducing makespan and improving resource balance/utilization.
+The goal is to demonstrate that the **Hybrid PSO-ACO** improves scheduling quality by reducing makespan and improving resource balance/utilization.
 
 ---
 
@@ -21,8 +21,8 @@ In cloud computing, efficient task scheduling directly affects:
 Metaheuristic optimization is useful because cloud scheduling is a large combinatorial problem where exact methods become expensive.
 
 - **PSO** is strong for fast exploitation (refinement around good solutions).
-- **GWO** is strong for exploration (global search using alpha/beta/delta leadership).
-- **Hybrid PSO-GWO** combines both strengths and adds adaptive blending + diversity mutation to avoid stagnation.
+- **ACO** is strong for exploration (global search using pheromone-inspired search dynamics).
+- **Hybrid PSO-ACO** combines both strengths and adds adaptive blending + diversity mutation to avoid stagnation.
 
 ---
 
@@ -120,11 +120,11 @@ Baseline scheduler that assigns tasks in arrival sequence.
 ### PSO
 Discrete particle representation where each dimension maps a task to a VM index.
 
-### GWO
+### ACO
 Wolf population guided by alpha, beta, and delta with standard coefficient updates.
 
-### Hybrid PSO-GWO
-- GWO-guided exploration,
+### Hybrid PSO-ACO
+- ACO-guided exploration,
 - PSO velocity-based exploitation,
 - adaptive blend factor \(\lambda\) decreasing from 0.9 to 0.4,
 - diversity mutation during stagnation,

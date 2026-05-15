@@ -105,7 +105,7 @@ def save_charts(
 
     # 4) Convergence curve
     fig, ax = plt.subplots(figsize=(9, 5))
-    for name in ["PSO", "GWO", "Hybrid PSO-GWO"]:
+    for name in ["PSO", "ACO", "Hybrid PSO-ACO"]:
         if name in convergence and len(convergence[name]) > 0:
             ax.plot(convergence[name], label=name, linewidth=2)
     ax.set_title("Convergence Curves")

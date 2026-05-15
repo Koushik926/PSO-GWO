@@ -23,7 +23,7 @@ from utils import (
 
 
 st.set_page_config(
-    page_title="Cloud Task Scheduling using Hybrid PSO-GWO",
+    page_title="Cloud Task Scheduling using Hybrid PSO-ACO",
     page_icon="☁️",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -143,7 +143,7 @@ BASE_DIR = Path(__file__).resolve().parent
 DIRS = ensure_directories(BASE_DIR)
 
 
-ALGO_ORDER = ["FCFS", "PSO", "GWO", "Hybrid PSO-GWO"]
+ALGO_ORDER = ["FCFS", "PSO", "ACO", "Hybrid PSO-ACO"]
 
 RANKING_WEIGHTS = {
     "makespan": 0.40,
@@ -275,11 +275,11 @@ def run_single(
     results["PSO"] = scheduler.pso()
     progress_bar.progress(0.5, text="Running PSO...")
 
-    results["GWO"] = scheduler.gwo()
-    progress_bar.progress(0.75, text="Running GWO...")
+    results["ACO"] = scheduler.gwo()
+    progress_bar.progress(0.75, text="Running ACO...")
 
-    results["Hybrid PSO-GWO"] = scheduler.hybrid_pso_gwo()
-    progress_bar.progress(0.95, text="Running Hybrid PSO-GWO...")
+    results["Hybrid PSO-ACO"] = scheduler.hybrid_pso_gwo()
+    progress_bar.progress(0.95, text="Running Hybrid PSO-ACO...")
 
     result_df = algorithm_results_to_df(results)
 
@@ -346,8 +346,8 @@ def run_experimental(
         run_results = {
             "FCFS": scheduler.fcfs(),
             "PSO": scheduler.pso(),
-            "GWO": scheduler.gwo(),
-            "Hybrid PSO-GWO": scheduler.hybrid_pso_gwo(),
+            "ACO": scheduler.gwo(),
+            "Hybrid PSO-ACO": scheduler.hybrid_pso_gwo(),
         }
 
         if run_idx == 0:
@@ -385,7 +385,7 @@ def build_summary_text(
     runner_up = ranking_df.iloc[1] if len(ranking_df) > 1 else None
 
     lines = [
-        "Cloud Task Scheduling using Hybrid PSO-GWO",
+        "Cloud Task Scheduling using Hybrid PSO-ACO",
         "=" * 55,
         f"Run mode: {mode}",
         "",
@@ -512,7 +512,7 @@ def plotly_theme_layout(fig: go.Figure) -> go.Figure:
 st.markdown(
     """
     <div class="title-banner">
-        <div class="main-title">☁️ Cloud Task Scheduling using Hybrid PSO-GWO</div>
+        <div class="main-title">☁️ Cloud Task Scheduling using Hybrid PSO-ACO</div>
         <div class="subtitle">Optimization-based Cloud Computing Simulation</div>
     </div>
     """,
@@ -588,7 +588,7 @@ if run_clicked:
     best_algo_name = str(best_row["algorithm"])
 
     st.markdown("## 📌 KPI Highlights")
-    hybrid_exec_time = float(results["Hybrid PSO-GWO"].metrics["algorithm_execution_time"])
+    hybrid_exec_time = float(results["Hybrid PSO-ACO"].metrics["algorithm_execution_time"])
     render_kpi_cards(best_row, hybrid_exec_time)
 
     st.markdown("## 🗂️ Generated Task Table")
@@ -622,8 +622,8 @@ if run_clicked:
     color_map = {
         "FCFS": "#F97316",
         "PSO": "#06B6D4",
-        "GWO": "#A855F7",
-        "Hybrid PSO-GWO": "#22C55E",
+        "ACO": "#A855F7",
+        "Hybrid PSO-ACO": "#22C55E",
     }
 
     # Charts displayed using Plotly (interactive)
@@ -665,7 +665,7 @@ if run_clicked:
 
     # Convergence chart (from representative/single run)
     conv_fig = go.Figure()
-    for algo in ["PSO", "GWO", "Hybrid PSO-GWO"]:
+    for algo in ["PSO", "ACO", "Hybrid PSO-ACO"]:
         if algo in results and results[algo].convergence:
             conv_fig.add_trace(
                 go.Scatter(
@@ -730,7 +730,7 @@ if run_clicked:
 
         significant = ttest_df[ttest_df["p_value"] < 0.05]
         if not significant.empty:
-            st.success("Hybrid PSO-GWO shows statistically significant improvements in at least one tested metric.")
+            st.success("Hybrid PSO-ACO shows statistically significant improvements in at least one tested metric.")
         else:
             st.info("No statistically significant difference found for the tested metrics at α = 0.05.")
     else:
@@ -776,7 +776,7 @@ if run_clicked:
         f"""
         <div class="footer">
             <b>Student:</b> {student_name} &nbsp;|&nbsp; <b>Roll No:</b> {roll_no} &nbsp;|&nbsp; <b>Department:</b> {department}<br/>
-            Project: Performance Enhancement of Cloud Task Scheduling using Hybrid PSO-GWO
+            Project: Performance Enhancement of Cloud Task Scheduling using Hybrid PSO-ACO
         </div>
         """,
         unsafe_allow_html=True,

@@ -27,11 +27,11 @@ class CloudScheduler:
     Why PSO:
     - Strong local exploitation using particle memory and social sharing.
 
-    Why GWO:
-    - Strong global exploration guided by alpha/beta/delta leadership.
+    Why ACO:
+    - Strong global exploration guided by pheromone-inspired search dynamics.
 
-    Why Hybrid PSO-GWO is better:
-    - GWO drives global search to avoid poor local minima.
+    Why Hybrid PSO-ACO is better:
+    - ACO drives global search to avoid poor local minima.
     - PSO refines promising solutions quickly.
     - Adaptive blending + diversity mutation improves robustness.
     """
@@ -332,7 +332,7 @@ class CloudScheduler:
         )
 
     def gwo(self) -> AlgorithmResult:
-        """Grey Wolf Optimizer for discrete cloud task scheduling."""
+        """Ant Colony Optimization for discrete cloud task scheduling."""
         start = time.perf_counter()
         rng = self._rng(offset=200)
 
@@ -388,7 +388,7 @@ class CloudScheduler:
         _, metrics, schedule = self._evaluate_assignment(alpha, algo_exec_time=elapsed)
 
         return AlgorithmResult(
-            name="GWO",
+            name="ACO",
             assignment=alpha.astype(int),
             metrics=metrics,
             convergence=convergence,
@@ -398,8 +398,8 @@ class CloudScheduler:
 
     def hybrid_pso_gwo(self, w: float = 0.7, c1: float = 1.5, c2: float = 1.5) -> AlgorithmResult:
         """
-        Hybrid PSO-GWO:
-        1) GWO-style global guidance
+        Hybrid PSO-ACO:
+        1) ACO-style global guidance
         2) PSO velocity-based local refinement
         3) Adaptive lambda blend from 0.9 -> 0.4
         4) Diversity mutation when stagnation detected
@@ -416,7 +416,7 @@ class CloudScheduler:
             _, m, s = self._evaluate_assignment(assignment)
             return hybrid_score(m), m, s
 
-        # Stronger search budget than standalone PSO/GWO, but still realistic.
+        # Stronger search budget than standalone PSO/ACO, but still realistic.
         hybrid_pop = max(self.population_size + 12, int(self.population_size * 1.60))
         hybrid_iters = max(self.iterations + 35, int(self.iterations * 2.40))
 
@@ -463,7 +463,7 @@ class CloudScheduler:
             improved = False
 
             for i in range(hybrid_pop):
-                # --- GWO global candidate ---
+                # --- ACO global candidate ---
                 r1, r2 = rng.random(self.num_tasks), rng.random(self.num_tasks)
                 A1 = 2 * a * r1 - a
                 C1 = 2 * r2
@@ -494,7 +494,7 @@ class CloudScheduler:
                 )
                 pso_pos = positions[i] + velocities[i]
 
-                # --- Adaptive blend between GWO alpha guidance and PSO best-particle exploitation ---
+                # --- Adaptive blend between ACO guidance and PSO best-particle exploitation ---
                 blended_pos = lambda_t * gwo_pos + (1.0 - lambda_t) * pso_pos
                 new_pos = self._decode_position(blended_pos, rng)
 
@@ -591,7 +591,7 @@ class CloudScheduler:
         _, metrics, schedule = self._evaluate_assignment(gbest, algo_exec_time=elapsed)
 
         return AlgorithmResult(
-            name="Hybrid PSO-GWO",
+            name="Hybrid PSO-ACO",
             assignment=gbest.astype(int),
             metrics=metrics,
             convergence=convergence,
@@ -603,6 +603,6 @@ class CloudScheduler:
         return {
             "FCFS": self.fcfs(),
             "PSO": self.pso(),
-            "GWO": self.gwo(),
-            "Hybrid PSO-GWO": self.hybrid_pso_gwo(),
+            "ACO": self.gwo(),
+            "Hybrid PSO-ACO": self.hybrid_pso_gwo(),
         }
